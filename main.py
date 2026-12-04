@@ -1,3 +1,4 @@
+import os
 import pathlib
 
 ROAST = (
@@ -9,10 +10,8 @@ ROAST = (
 
 def emit() -> str:
     line = " ".join(ROAST.split())
-    here = pathlib.Path(__file__).resolve().parent
-    (here / "entry.txt").write_text(line + "\n", encoding="utf-8")
-    folder = here / "output"
-    folder.mkdir(exist_ok=True)
+    folder = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "output"))
+    folder.mkdir(parents=True, exist_ok=True)
     (folder / "entry.txt").write_text(line + "\n", encoding="utf-8")
     return line
 
